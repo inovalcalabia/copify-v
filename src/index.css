@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap");
+
+@theme {
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #efe3c8;
+  --color-paper-dark: #e2d2ab;
+  --color-ink: #2b2118;
+  --color-ink-soft: #5c4d3c;
+
+  --color-volt-red: #bc4638;
+  --color-volt-red-soft: #d97a68;
+  --color-volt-blue: #3e5f7a;
+  --color-volt-blue-soft: #7397ab;
+  --color-volt-gold: #cd9f3f;
+  --color-volt-gold-soft: #e0bd6f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  letter-spacing: 0.01em;
+}
+
+/* full-page paper grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.halftone {
+  background-image: radial-gradient(var(--color-ink) 1px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+.stripe-band {
+  height: 5px;
+  background-image: linear-gradient(
+    90deg,
+    var(--color-volt-red) 0%,
+    var(--color-volt-gold) 50%,
+    var(--color-volt-blue) 100%
+  );
+  opacity: 0.85;
+}
+
+.print-shadow {
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+.print-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+
+.misprint {
+  position: relative;
+  display: inline-block;
+}
+.misprint span {
+  display: block;
+}
+.misprint .layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.misprint .layer-red {
+  color: var(--color-volt-red);
+  opacity: 0.75;
+  transform: translate(-3px, 2px);
+}
+.misprint .layer-blue {
+  color: var(--color-volt-blue);
+  opacity: 0.75;
+  transform: translate(3px, -2px);
+}
+.misprint .layer-top {
+  position: relative;
+  z-index: 10;
+  color: var(--color-ink);
+}
